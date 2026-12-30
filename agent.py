@@ -11,6 +11,7 @@ Plain Python decides: it scores accounts, opens the source pages, and blocks wea
   python3 agent.py --accounts 2        smaller run
   python3 agent.py --resume            continue the latest run where it stopped
   python3 agent.py --resume --rewrite  continue, and write all emails again
+      add --only "NAME, NAME"          write emails only for these people (works with --demo too)
   python3 agent.py --demo              write 3 fresh emails live from the latest research
 """
 import argparse, csv, datetime as dt, difflib, html, json, os, re, shutil, subprocess, sys, tempfile, threading, time, unicodedata
@@ -221,16 +222,20 @@ def stage_research(brief, a):
 # ---------- stage 4: emails ----------
 BANNED = ["hope this finds you", "came across", "revolutioni", "cutting-edge", "cutting edge", "game-changer", "game changer", "synergy", "leverage", "unlock", "reach out", "reaching out", "impressive", "\u2014", "\u2013"]
 
+# No manager answers a stranger about these. Python takes such facts out before the AI writes, and checks the draft again.
+TOUCHY = r"\b(died|deaths?|killed|fatal\w*|injur\w+|accidents?|rescued|overturned|collided|gave way|caught fire|collapse|investigation|inquiry|court|judges?|lawsuit|fined|protests?|blockades?)\b"
+
 def email_problems(e, c, facts, fb, others):
     """Rules that do not need an AI. An empty list means the draft is clean."""
     en, loc = e.get("body_english") or "", e.get("body_local") or ""
     out, words = [], len(en.split())
-    if not 45 <= words <= 110: out.append(f"English version is {words} words, keep it 55 to 90")
+    if not 70 <= words <= 110: out.append(f"English version is {words} words, keep it 80 to 100")
     if re.search(r"[\[{<]\s*[A-Za-z_ ]+\s*[\]}>]", en + loc + str(e.get("subject_local"))): out.append("it still has a placeholder")
     out += [f'remove "{b}"' for b in BANNED if b in en.lower() or b in loc.lower()]
     hook = next((f for f in facts if f["id"] == e.get("hook_fact_id")), None)
     proof = next((f for f in fb["customers"] if f["id"] == e.get("flytbase_fact_id")), None)
     if not hook: out.append("hook_fact_id is not one of the facts given")
+    if re.search(TOUCHY, plain(en) + " " + plain((hook or {}).get("claim"))): out.append("do not use an accident, an investigation or a court case, open with another fact")
     if not proof: out.append("flytbase_fact_id is not one of the customers given")
     elif plain(proof["customer"]) not in plain(en): out.append(f"name the customer {proof['customer']}")
     allowed = set()
@@ -255,14 +260,16 @@ def email_problems(e, c, facts, fb, others):
 def stage_email(brief, c, research, others, fb):
     """Up to 3 rounds of 2 drafts. Code checks the rules, one AI call checks facts, another reads it as the buyer."""
     facts = research["facts"]
+    usable = [f for f in facts if not re.search(TOUCHY, plain(f["claim"]))] or facts
     c["language"] = "Portuguese (Brazil)" if plain(c["country"]) in ("brazil", "brasil") else "Spanish"
     used = [f"{o['hook_fact_id']}: {o['body_english'][:160]}" for o in others if o["company"] == c["company"]]
     person = {k: c.get(k) for k in ("name", "title", "function", "company", "site", "country", "in_role_since")}
     proven = [f"{f['id']} ({f.get('date') or 'no date'}): {f['claim']}" for f in facts] + [f["claim"] for f in fb["customers"] + fb["what_it_does"]]
+    proven.append(f"The sender is {brief['sender_name']} from FlytBase. FlytBase is software that flies drones from docks on a schedule. It has published a case study about every customer named here.")
     if c.get("in_role_since"): proven.append(f"{c['name']} started as {c['title']} in {c['in_role_since']}")
     feedback, best = "", None
     for attempt in range(1, 4):
-        r = ask("4 emails", fill("4_email.txt", contact=person, facts=[{k: f.get(k) for k in ("id", "claim", "date")} for f in facts],
+        r = ask("4 emails", fill("4_email.txt", contact=person, facts=[{k: f.get(k) for k in ("id", "claim", "date")} for f in usable],
                 angle_link=str(research.get("angle_link", "")), already_uses_drones=str(research.get("already_uses_drones", "unknown")),
                 capabilities=[{k: f[k] for k in ("id", "claim")} for f in fb["what_it_does"]],
                 flytbase_facts=[{k: f[k] for k in ("id", "customer", "best_for", "claim")} for f in fb["customers"]],
@@ -368,8 +375,8 @@ def write_outputs(brief, accounts, contacts, research, emails):
         o.append(f"<h3>{h(e['name'])}, {h(e['title'])}, {h(e['company'])}</h3><p class=small>{h(e['result'])}. Reply score {e['reply_score']}/5, round {e['attempts']}.{' Open points: ' + h('; '.join(e['problems'])) if e['problems'] else ''}</p>"
                  f"<div class=mail><b>{h(e.get('subject_local'))}</b>\n\n{h(e['body_local'])}</div><div class=mail><b>{h(e.get('subject_english'))}</b>\n\n{h(e['body_english'])}</div>"
                  f"<p class=small>Hook: {h(hook.get('claim'))} {link(hook.get('url'))}<br>Why: {h(e.get('why_this_hook'))}<br>Proof: {h(pf.get('claim'))} {link(pf.get('url'))}</p>")
-    o.append("<h2>5. Where the agent hit a wall or threw something out</h2><div class=scroll><table>")
-    o += [f"<tr><td>{h(x['stage'])}<td class={'wall' if x['status'] == 'wall' else 'small'}>{h(x['message'])}</tr>" for x in logs if x["status"] in ("wall", "drop")]
+    o.append("<h2>5. Where the agent hit a wall or threw something out</h2><p class=small>Nothing is deleted here. Lines from earlier versions stay, so a person can be listed below and still have an email that passes now. Section 4 shows the current result.</p><div class=scroll><table>")
+    o += [f"<tr><td class=small>{h(x['time'][5:16].replace('T', ' '))}<td>{h(x['stage'])}<td class={'wall' if x['status'] == 'wall' else 'small'}>{h(x['message'])}</tr>" for x in logs if x["status"] in ("wall", "drop")]
     o.append("</table></div></html>")
     (RUN / "report.html").write_text("\n".join(o), encoding="utf-8")
 
@@ -387,7 +394,10 @@ def main():
     ap.add_argument("--resume", action="store_true", help="continue the latest run")
     ap.add_argument("--rewrite", action="store_true", help="with --resume: write all emails again")
     ap.add_argument("--demo", action="store_true", help="write 3 fresh emails from the latest research")
+    ap.add_argument("--only", default="", help="names, separated by commas: write emails only for these people")
     args = ap.parse_args()
+    only = [plain(n).strip() for n in args.only.split(",") if n.strip()]
+    chosen = lambda x: any(n in plain(x["name"]) for n in only)
     brief, fb = load(ROOT / "config/brief.json"), load(ROOT / "config/flytbase_facts.json")
     if args.accounts: brief["accounts_to_work"] = args.accounts
     (ROOT / "runs").mkdir(exist_ok=True)
@@ -400,6 +410,7 @@ def main():
         for c in sorted(contacts, key=lambda c: c["status"] != "verified"):
             if c["company"] not in seen and c["company"] in research: picked.append(c); seen.add(c["company"])
         picked = (picked + [c for c in contacts if c not in picked and c["company"] in research])[:3]
+        if only: picked = [c for c in contacts if chosen(c) and c["company"] in research]
         print("Writing to:"); [print(f"  {c['name']}, {c['title']}, {c['company']}") for c in picked]; print()
         emails = write_emails(brief, picked, research, fb, [])
         for e in emails: print(f"\n{'=' * 70}\n{e['name']}, {e['title']}, {e['company']}\n\n{e['subject_local']}\n\n{e['body_local']}\n\n--- English ---\n{e['subject_english']}\n\n{e['body_english']}", flush=True)
@@ -412,7 +423,8 @@ def main():
     accounts = stage_accounts(brief)
     contacts = load(RUN / "contacts.json") if (RUN / "contacts.json").exists() else []
     research = load(RUN / "research.json") if (RUN / "research.json").exists() else {}
-    emails = load(RUN / "emails.json") if (RUN / "emails.json").exists() and not args.rewrite else []
+    emails = load(RUN / "emails.json") if (RUN / "emails.json").exists() else []
+    if args.rewrite: emails = [e for e in emails if only and not chosen(e)]     # with --only, everyone else keeps their email
     emails = [e for e in emails if "reply_score" in e]
 
     # Work down the ranked list until enough accounts have both contacts and facts.
@@ -420,7 +432,7 @@ def main():
     def work(a): return a, stage_contacts(brief, a), stage_research(brief, a)
     while True:
         done = [a for a in accounts if a["company"] in research]
-        todo = [a for a in accounts if a["company"] not in tried and a["icp_score"] >= brief["min_icp_score"]][: brief["accounts_to_work"] - len(done)]
+        todo = [a for a in accounts if a["company"] not in tried and a["icp_score"] >= brief["min_icp_score"]][: max(0, brief["accounts_to_work"] - len(done))]
         if not todo: break
         with ThreadPoolExecutor(3) as ex:
             for a, people, r in ex.map(work, todo):

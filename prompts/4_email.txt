@@ -21,16 +21,18 @@ BEFORE YOU WRITE, think as this person: what does my boss ask me about on Monday
 
 WRITE TWO DIFFERENT DRAFTS, A and B. Different fact, or a clearly different idea.
 Each draft:
-1. Opens with the fact, stated plainly, so they see it is about their site. No praise. Do not explain their own business to them.
-2. Names one place at the site and one check a docked drone would do there. Concrete: what it looks at, and when. Say it as an offer ("could"), not as a fact about them.
-3. One customer sentence, under 25 words, in your own words. Pick the customer whose situation is closest and say only the part that matters to THIS reader. Say that they use FlytBase.
-4. Ends with ONE question they can answer from memory in under ten words, about how it is done today. It must also be useful if the answer is no.
-- 55 to 90 words in English. Short sentences. Everyday words. No signature and no greeting beyond the first name, the code adds the sign-off.
+1. Greeting on its own line, polite and formal: "Dear <first name>," in English, "Estimado" or "Estimada" in Spanish, "Prezado" or "Prezada" in Portuguese. Then opens with the fact, stated plainly, so they see it is about their site. No praise. Do not explain their own business to them.
+2. One short sentence, under 15 words, that says who writes and what FlytBase does: Sanskar from FlytBase, software that flies drones from docks on a schedule. Word it freshly for this site.
+3. Names one place at the site and one check a docked drone would do there. Concrete: what it looks at, and when. Say it as an offer ("could"), not as a fact about them.
+4. One customer sentence, under 25 words, in your own words. Pick the customer whose situation is closest (for lithium, ponds or leach pads that is usually SQM) and say only the part that matters to THIS reader. Say that they use FlytBase.
+5. One short sentence that offers to send that customer's published case study. Do not ask for a meeting.
+6. Ends with ONE question they can answer from memory in under ten words, about how it is done today. It must also be useful if the answer is no.
+- 80 to 100 words in English, in 4 or 5 short paragraphs with a blank line between them. Short sentences. Everyday words. No signature, the code adds the sign-off.
 - If this person started the job in the last 6 months, you may open with that, in one short clause.
 - Local rule to respect: {{country_note}}
 - If they already use drones, say you know, and make the point about flights that happen on a schedule, every day, from a dock at the site.
 - Do not write that they have a problem, a gap or a risk. Ask instead.
-- A death or a serious accident is never a hook.
+- Never mention a death, an accident, an open investigation, a fine, a court case or a protest. An approved plan with dated work is fine.
 - Never write: "I hope this finds you well", "I came across", "I noticed", "revolutionize", "cutting-edge", "game-changer", "synergy", "leverage", "unlock", "reach out", "impressive". No bullet points, no long dashes, no placeholders.
 {{feedback}}
 The local version is in {{language}}, the way a mining person in {{country}} speaks, formal "usted" or the Portuguese equivalent. It is written fresh, not translated word for word. subject_local and body_local are in {{language}}. subject_english and body_english are in English.

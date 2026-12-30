@@ -6,7 +6,7 @@
   "sender_name": "Sanskar",
   "sender_company": "FlytBase",
   "accounts_to_find": 12,
-  "accounts_to_work": 5,
+  "accounts_to_work": 6,
   "contacts_per_account": 2,
   "min_icp_score": 45,
   "exclude_companies": {
