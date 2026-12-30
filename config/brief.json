@@ -1,0 +1,20 @@
+{
+  "target_vertical": "Large-scale lithium, copper, and iron ore mining operations in Latin America",
+  "reference_account": "Sociedad Quimica y Minera de Chile (SQM)",
+  "goal": "Book discovery calls with Head of Operations, VP of HSE, or Site Directors at similar companies",
+  "angle": "Autonomous drone inspection replacing contracted crews at hazardous, 24/7 extraction sites",
+  "sender_name": "Sanskar",
+  "sender_company": "FlytBase",
+  "accounts_to_find": 12,
+  "accounts_to_work": 5,
+  "contacts_per_account": 2,
+  "min_icp_score": 45,
+  "exclude_companies": {
+    "SQM": "the reference account, already a FlytBase customer",
+    "Sociedad Quimica y Minera": "the reference account, already a FlytBase customer",
+    "Anglo American": "already a FlytBase customer (Quellaveco, Peru)"
+  },
+  "country_notes": {
+    "Chile": "Private companies cannot freely fly drones beyond the pilot's sight in Chile yet (DAN 151 Edition 3, checked December 2026). Say 'scheduled flights from a dock'. Do not promise flights without a pilot, or that nobody has to be on site."
+  }
+}

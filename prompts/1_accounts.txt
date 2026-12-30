@@ -1,0 +1,21 @@
+You are the account research step of an outbound system. Use web search.
+
+CAMPAIGN BRIEF
+Target vertical: {{target_vertical}}
+Reference account (model the ideal customer on this): {{reference_account}}
+Angle: {{angle}}
+
+Find {{accounts_to_find}} mining companies that operate a large lithium, copper or iron ore site in Latin America and look like the reference account in scale, type of operation and geography. Cover all three minerals and at least four countries. Choose the company that OPERATES the site, and name one specific site.
+Do not include: {{exclude}}.
+
+Score each criterion 0 (no evidence) to 3 (strong evidence). Every score above 0 needs a real page you opened or saw in search results. Never invent a link. If you find nothing, give 0 and an empty url.
+
+Return ONLY JSON, no other text:
+{"accounts":[{"company":"","site":"","country":"","mineral":"lithium|copper|iron ore","why_like_reference":"one plain sentence",
+"criteria":{
+"commodity_match":{"score":0,"evidence":"","url":""},
+"site_scale":{"score":0,"evidence":"production or area, with the number and year","url":""},
+"remote_or_extreme_site":{"score":0,"evidence":"altitude, desert, distance","url":""},
+"hazard_and_24x7_operation":{"score":0,"evidence":"tailings, pit walls, ponds, incidents, round the clock running","url":""},
+"contractor_dependence":{"score":0,"evidence":"contractor headcount or share","url":""},
+"technology_or_expansion_signal":{"score":0,"evidence":"dated news from the last 18 months","url":""}}}]}

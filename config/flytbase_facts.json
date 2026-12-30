@@ -1,0 +1,19 @@
+{
+  "customers": [
+    {"id": "FB1", "customer": "SQM", "best_for": "leach pads, ponds, pipelines, irrigation, large flat desert sites", "claim": "SQM uses FlytBase at its mine in the Atacama Desert in Chile. A dock sends up two scheduled flights a day over the leaching zones with visual and thermal cameras. Before, engineers walked or drove kilometres to look for leaks. Finding a problem went from several days to under 90 minutes.", "url": "https://flytbase.com/case-studies/sqm-678-km2-mine-autonomous-inspection-adentu-and-flytbase"},
+    {"id": "FB2", "customer": "SQM", "best_for": "sites that doubt it works in heat, dust or without good signal", "claim": "At SQM's mine in the Atacama Desert, FlytBase missions passed 95 percent reliability in desert heat and dust, connected by Starlink. They started with one dock, one zone and one use.", "url": "https://flytbase.com/case-studies/sqm-678-km2-mine-autonomous-inspection-adentu-and-flytbase"},
+    {"id": "FB3", "customer": "Anglo American", "best_for": "open pit, mountains, survey teams, people driving across the site", "claim": "Anglo American uses FlytBase at its Quellaveco copper mine in Peru. Drones fly from docks placed high on the site. Before, the survey team drove by truck between survey points every day to fly drones by hand.", "url": "https://flytbase.com/case-studies/anglo-american-autonomous-mining-drones-peru-case-study"},
+    {"id": "FB4", "customer": "CSX", "best_for": "conveyors, rail, long linear infrastructure", "claim": "CSX, a US freight railroad, uses FlytBase to inspect track from the air and find gaps as small as 1/8 inch, so workers do not have to walk an active rail yard.", "url": "https://flytbase.com/case-studies/csx-autonomous-drone-rail-inspection"},
+    {"id": "FB5", "customer": "Shell", "best_for": "processing plants, tanks, zones where people should not go", "claim": "Shell inspects tank roofs and valves with docked drones across its Rotterdam sites, with more than 30,000 flights logged.", "url": "https://flytbase.com/case-studies/autonomous-drone-inspections-oil-and-gas"}
+  ],
+  "what_it_does": [
+    {"id": "CAP1", "claim": "Conveyors, crushers and haul trucks: scheduled flights take close images to spot wear and damage.", "url": "https://flytbase.com/industries/mining"},
+    {"id": "CAP2", "claim": "Before and after a blast: a drone looks at the area before people go back in.", "url": "https://flytbase.com/industries/mining"},
+    {"id": "CAP3", "claim": "Active pit and haul roads: regular flights watch work zones and road condition.", "url": "https://flytbase.com/industries/mining"},
+    {"id": "CAP4", "claim": "Stockpiles: volume is measured from the air without sending a survey crew.", "url": "https://flytbase.com/industries/mining"},
+    {"id": "CAP5", "claim": "Tailings dams: scheduled thermal flights look for seepage and changes in the structure.", "url": "https://flytbase.com/industries/mining"},
+    {"id": "CAP6", "claim": "Power lines, pipelines, roads and remote facilities: regular flights keep a visual record of condition.", "url": "https://flytbase.com/industries/mining"},
+    {"id": "CAP7", "claim": "Emergencies: a drone gives the incident team a view before anyone goes in.", "url": "https://flytbase.com/industries/mining"},
+    {"id": "CAP8", "claim": "Security: night patrols look for vehicles, copper theft and fuel theft.", "url": "https://flytbase.com/industries/mining"}
+  ]
+}

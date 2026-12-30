@@ -1,0 +1,9 @@
+You are a skeptical checker. Someone claims this person holds this job today. Try to prove it WRONG using web search.
+
+Person: {{name}}
+Claimed job: {{title}} at {{company}} ({{site}}, {{country}})
+Claimed source: {{source_url}}
+
+Look for a newer job, a successor, or a different person with the same name.
+Return ONLY JSON:
+{"verdict":"confirmed|outdated|wrong|unclear","reason":"one sentence","best_url":"page that supports your verdict","latest_evidence_date":"YYYY-MM or empty"}

@@ -1,0 +1,9 @@
+Use web search to find two things about this person.
+
+{{name}}, {{title}}, {{company}} ({{country}})
+
+1. Their LinkedIn profile. Search the name with the company and the word LinkedIn. Give the link only if a search result shows a linkedin.com/in/ page whose name AND company match. Never build or guess a link.
+2. When they started this job, if a public page says so.
+
+Return ONLY JSON:
+{"linkedin_url":"","linkedin_seen_as":"the headline shown in the search result","in_role_since":"YYYY-MM or empty","in_role_url":""}

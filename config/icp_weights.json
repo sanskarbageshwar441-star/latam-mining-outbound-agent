@@ -1,0 +1,9 @@
+{
+  "_how_it_works": "The AI gives each criterion 0 to 3 with a source link. This file decides how much each one matters. No source link means 0 points.",
+  "commodity_match": 15,
+  "site_scale": 20,
+  "remote_or_extreme_site": 15,
+  "hazard_and_24x7_operation": 20,
+  "contractor_dependence": 15,
+  "technology_or_expansion_signal": 15
+}
